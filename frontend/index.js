@@ -45,4 +45,31 @@ function randomUser(){
     .catch(function(err){
         console.log(err);
     })
+
+}
+
+
+function myrandomUser() {
+
+    fetch("/api/users/randomuser")
+        .then(function(res) {
+            return res.json();
+        })
+
+        .then(function(data) {
+
+            var userImage = document.getElementById("userImage");
+            var userName = document.getElementById("userName");
+            var userGender = document.getElementById("userGender");
+
+            userImage.src = data.user.image;
+            userName.innerHTML = data.user.name;
+            userGender.innerHTML = data.user.gender;
+
+        })
+
+        .catch(function(err) {
+            console.log(err);
+        });
+
 }

@@ -31,6 +31,26 @@ function findIndex(id){
         return -1;
 }
 
+app.get("/api/users/randomuser", function(req, res) {
+
+    if (users.length === 0) {
+        return res.status(404).json({
+            message: "No users available"
+        });
+    }
+
+    var randomIndex = Math.floor(Math.random() * users.length);
+
+    var randomUser = users[randomIndex];
+
+    return res.status(200).json({
+        message: "Random user fetched successfully",
+        user: randomUser
+    });
+
+});
+
+
 app.get("/api/users",function(req,res){
     return res.status (200).json(users);
 })
@@ -61,6 +81,52 @@ app.post("/api/users", function(req, res) {
         user: newUser
     });
 });
+
+app.patch("/api/users/:id",function(req,res){
+    var index =findIndex(Nmuber(req.params.id));
+    if(index===-1){
+        return res.status(404).json({
+             message: "User not found with id: " + req.params.id
+        });
+    }
+
+    if (req.body.name !== undefined) {
+        users[index].name = req.body.name;
+    }
+    if (req.body.gender !==undefined){
+        users[index].gender=req.body.gender;
+    }
+    if (req.body.image!==undefined){
+        users[index].image=req.body.image;
+    }
+     return res.status(200).json({
+        message: "User updated successfully",
+        user: users[index]
+    });
+
+
+});
+
+app.delete("/api/users/:id",function(req,res){
+    var index = findIndex(Number(req.params.id));
+    if(index === -1){
+        return res.status(404).json({
+            "message":"User not found with id : "+req.params.id
+        });
+    }
+
+    var deletedUser = users[index];
+
+    users.splice(index, 1);
+
+    return res.status(200).json({
+        message: "User deleted successfully",
+        user: deletedUser
+    });
+
+});
+
+
 app.listen(port,function(){
     console.log("Server is running on: http://localhost:" + port);
 })
