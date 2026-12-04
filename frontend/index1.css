@@ -1,0 +1,161 @@
+
+/* ===== Main Page ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050B1A;
+    color: white;
+    font-family: Arial, sans-serif;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* ===== Particles Background ===== */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background-image:
+        radial-gradient(circle, #2563EB 2px, transparent 3px),
+        radial-gradient(circle, #22D3EE 2px, transparent 3px),
+        radial-gradient(circle, #8B5CF6 2px, transparent 3px),
+        radial-gradient(circle, #60A5FA 1px, transparent 2px);
+
+    background-size:
+        180px 180px,
+        230px 230px,
+        280px 280px,
+        130px 130px;
+
+    background-position:
+        20px 30px,
+        80px 100px,
+        120px 50px,
+        40px 140px;
+
+    animation: particleMove 30s linear infinite;
+}
+
+body::after {
+    background:
+        radial-gradient(circle at 15% 25%, #2563EB 0, transparent 7px),
+        radial-gradient(circle at 75% 35%, #22D3EE 0, transparent 8px),
+        radial-gradient(circle at 45% 65%, #8B5CF6 0, transparent 8px),
+        radial-gradient(circle at 85% 80%, #2563EB 0, transparent 9px),
+        radial-gradient(circle at 25% 85%, #22D3EE 0, transparent 7px);
+
+    animation: particleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes particleMove {
+    from {
+        background-position:
+            20px 30px,
+            80px 100px,
+            120px 50px,
+            40px 140px;
+    }
+    to {
+        background-position:
+            200px 180px,
+            310px 250px,
+            400px 300px,
+            170px 270px;
+    }
+}
+
+@keyframes particleGlow {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* ===== Heading ===== */
+h1 {
+    color: #60A5FA;
+    background: transparent;
+    text-align: center;
+}
+
+/* ===== Profile Card ===== */
+.card {
+    width: 300px;
+    border: 2px solid #2563EB;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    margin: 50px auto;
+    background: rgba(10, 20, 40, 0.9);
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.3);
+}
+
+.card img {
+    width: 100%;
+    display: block;
+}
+
+.card h2 {
+    color: white;
+}
+
+.card p {
+    color: #22D3EE;
+}
+
+/* ===== Buttons ===== */
+.card button {
+    margin-bottom: 10px;
+    height: 50px;
+    width: 200px;
+    border-radius: 25px;
+    border: 1px solid #2563EB;
+    background: linear-gradient(90deg, #2563EB, #0891B2);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background: #8B5CF6;
+    box-shadow: 0 0 15px #8B5CF6;
+    transform: scale(1.04);
+}
+
+/* ===== Navigation Bar ===== */
+.navbar {
+    border: 1px solid #2563EB;
+    text-align: center;
+    padding: 15px;
+    border-radius: 25px;
+    background: rgba(10, 20, 40, 0.85);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+    margin: 10px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    font-size: large;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #22D3EE;
+    text-shadow: 0 0 10px #22D3EE;
+}

@@ -1,5 +1,5 @@
 
-var user = [
+var users = [
     {
         name: "John Doe",
         gender: "Male",
@@ -16,15 +16,15 @@ var curID = 0;
 
 function toggleUser() {
 
-    curID = (curID + 1) % user.length;
+    curID = (curID + 1) % users.length;
 
     var userImage = document.getElementById("userImage");
     var userName = document.getElementById("userName");
     var userGender = document.getElementById("userGender");
 
-    userName.innerHTML = user[curID].name;
-    userGender.innerHTML = user[curID].gender;
-    userImage.src = user[curID].image;
+    userName.innerHTML = users[curID].name;
+    userGender.innerHTML = users[curID].gender;
+    userImage.src = users[curID].image;
 }
 
 function randomUser(){
